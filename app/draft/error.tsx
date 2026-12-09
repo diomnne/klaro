@@ -1,7 +1,7 @@
 'use client';
 
+import { PillButton } from '@/components/pill-button';
 import { RouteError } from '@/components/route-error';
-import { Button } from '@/components/ui/button';
 import { clearMessages } from '@/lib/chat-storage';
 
 export default function DraftError({
@@ -17,18 +17,14 @@ export default function DraftError({
       extraAction={
         // If the saved draft is what breaks the page, a plain retry would fail
         // the same way every time. This is the way out, and it says what it costs.
-        <Button
-          className="h-11 sm:h-8"
+        <PillButton
           onClick={() => {
             clearMessages();
             unstable_retry();
           }}
-          size="default"
-          type="button"
-          variant="outline"
         >
           Discard the saved draft and try again
-        </Button>
+        </PillButton>
       }
       onRetry={unstable_retry}
       title="The draft page hit a problem"

@@ -4,6 +4,8 @@ import { TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
 
+import { PillButton } from '@/components/pill-button';
+import { STATUS_PRIMARY_ACTION_CLASS, StatusPanel } from '@/components/status-panel';
 import { Button } from '@/components/ui/button';
 
 type RouteErrorProps = {
@@ -35,32 +37,30 @@ export function RouteError({
   }, [error]);
 
   return (
-    <div className="flex flex-1 flex-col items-center">
-      <main className="flex w-full max-w-xl flex-1 flex-col justify-center gap-6 px-6 py-16">
-        <div className="flex flex-col gap-3 rounded-sheet border border-border bg-card p-6">
-          <TriangleAlert aria-hidden="true" className="size-5 text-muted-foreground" />
-          <h1 className="text-title font-semibold tracking-tight text-foreground">
-            {title}
-          </h1>
-          <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-            {children}
-          </div>
-          {error.digest ? (
-            <p className="text-xs text-muted-foreground">
-              If you contact us, mention this reference: {error.digest}
-            </p>
-          ) : null}
-          <div className="flex flex-wrap gap-2 pt-1">
-            <Button className="h-11 sm:h-8" onClick={onRetry} size="default" type="button">
-              Try again
-            </Button>
-            {extraAction}
-            <Button asChild className="h-11 sm:h-8" size="default" variant="outline">
-              <Link href="/">Go to the home page</Link>
-            </Button>
-          </div>
-        </div>
-      </main>
-    </div>
+    <StatusPanel
+      actions={
+        <>
+          <Button
+            className={STATUS_PRIMARY_ACTION_CLASS}
+            onClick={onRetry}
+            size="default"
+            type="button"
+          >
+            Try again
+          </Button>
+          {extraAction}
+          <PillButton asChild>
+            <Link href="/">Go to the home page</Link>
+          </PillButton>
+        </>
+      }
+      footnote={
+        error.digest ? `If you contact us, mention this reference: ${error.digest}` : null
+      }
+      icon={<TriangleAlert aria-hidden="true" />}
+      title={title}
+    >
+      {children}
+    </StatusPanel>
   );
 }

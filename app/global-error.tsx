@@ -23,22 +23,24 @@ export default function GlobalError({
     <html lang="en">
       {/* The same safe-area padding as the app's own layout, added to the p-6. */}
       <body className="flex min-h-screen items-center justify-center bg-background p-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pr-[calc(1.5rem+env(safe-area-inset-right))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] pl-[calc(1.5rem+env(safe-area-inset-left))] text-foreground">
-        <main className="flex w-full max-w-xl flex-col gap-3 rounded-sheet border border-border bg-card p-6">
-          <h1 className="text-title font-semibold tracking-tight">
+        {/* The same panel and pill buttons as the other error pages, built from
+            plain elements and tokens; the heading stays in the system font. */}
+        <main className="flex w-full max-w-xl flex-col gap-4 rounded-panel border-[1.5px] border-border bg-card p-6 sm:p-8">
+          <h1 className="text-title font-extrabold tracking-tight text-brand">
             Klaro hit a problem
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground">
             The app couldn&rsquo;t load properly. Nothing was lost: a draft you
             were working on is saved in this browser.
           </p>
           {error.digest ? (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[0.8125rem] text-muted-foreground">
               If you contact us, mention this reference: {error.digest}
             </p>
           ) : null}
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap gap-2.5 pt-2">
             <button
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground sm:h-8"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/85"
               onClick={() => unstable_retry()}
               type="button"
             >
@@ -48,7 +50,7 @@ export default function GlobalError({
                 page load is the most reliable way out. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium sm:h-8"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border-[1.5px] border-input bg-background px-4.5 py-2 text-sm font-medium text-foreground hover:bg-accent"
               href="/"
             >
               Go to the home page
