@@ -68,6 +68,18 @@ const SLOW_RESPONSE_MS = 10_000;
  */
 const STALL_TIMEOUT_MS = 25_000;
 
+/**
+ * Klaro's replies sit in a cream bubble with a squared top-left corner. The
+ * radius is written as a variable so it replaces the vendored one rather than
+ * competing with it.
+ */
+const ASSISTANT_BUBBLE_CLASS =
+  'rounded-(--radius-bubble) rounded-tl-md bg-background px-4 py-4 text-[0.9375rem] leading-relaxed sm:px-5.5 sm:py-5';
+
+/** The artist's own messages: lavender, squared bottom-right, line breaks kept. */
+const USER_BUBBLE_CLASS =
+  'group-[.is-user]:rounded-(--radius-bubble) group-[.is-user]:rounded-br-md group-[.is-user]:bg-secondary group-[.is-user]:px-4.5 group-[.is-user]:py-3.5 group-[.is-user]:text-base group-[.is-user]:whitespace-pre-line group-[.is-user]:text-secondary-foreground';
+
 /** What a rate limit has set up: when Retry opens again, and for which error. */
 type Cooldown = { until: number; remaining: number; forError: Error };
 
@@ -326,12 +338,14 @@ function ChatPanelContent() {
           keyboard shrinks the visible area but not the layout viewport, which
           would leave the composer underneath it. The max keeps the whole panel
           inside what's visible. */}
+      {/* On wide screens the header, title and gaps above the panel come to
+          about 13rem; 14rem leaves a margin below it. */}
       <section
         aria-label="Chat"
-        className="flex h-[calc(var(--vvh,100dvh)*0.75)] max-h-[calc(var(--vvh,100dvh)-1rem)] min-h-[min(24rem,calc(var(--vvh,100dvh)-1rem))] flex-col overflow-hidden rounded-sheet border border-border bg-card lg:h-[calc(var(--vvh,100dvh)-12rem)]"
+        className="flex h-[calc(var(--vvh,100dvh)*0.75)] max-h-[calc(var(--vvh,100dvh)-1rem)] min-h-[min(24rem,calc(var(--vvh,100dvh)-1rem))] min-w-0 flex-col overflow-hidden rounded-panel border-[1.5px] border-border bg-card lg:h-[calc(var(--vvh,100dvh)-14rem)]"
       >
-        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-1">
-          <span className="text-xs text-muted-foreground">Saved in this browser</span>
+        <div className="flex items-center justify-between gap-3 border-b-[1.5px] border-secondary/40 bg-accent py-0.5 pr-2 pl-4 sm:py-2.5 sm:pr-3 sm:pl-6">
+          <span className="text-sm text-muted-foreground">Saved in this browser</span>
           <NewDraftButton
             disabled={!ready || (messages.length === 0 && !isStreaming)}
             onConfirm={startNewDraft}
@@ -343,7 +357,10 @@ function ChatPanelContent() {
           initial={scrollAnimation}
           resize={scrollAnimation}
         >
-          <ConversationContent className="gap-6" scrollClassName="overscroll-contain">
+          <ConversationContent
+            className="gap-5 px-4 py-2 sm:px-7 sm:py-8"
+            scrollClassName="overscroll-contain"
+          >
             {!ready ? <ChatSkeleton /> : null}
 
             {ready && messages.length === 0 && !isStreaming ? (
@@ -366,12 +383,20 @@ function ChatPanelContent() {
                   }
 
                   return (
-                    <Message from={message.role} key={message.id}>
+                    <Message
+                      className={
+                        message.role === 'assistant'
+                          ? 'sm:max-w-[86%]'
+                          : 'max-w-[85%] sm:max-w-[78%]'
+                      }
+                      from={message.role}
+                      key={message.id}
+                    >
                       <MessageContent
                         className={
                           message.role === 'assistant'
-                            ? 'border-l-2 border-primary pl-4 leading-relaxed group-[.is-assistant]:text-card-foreground'
-                            : 'group-[.is-user]:rounded-bubble group-[.is-user]:bg-muted group-[.is-user]:text-card-foreground'
+                            ? ASSISTANT_BUBBLE_CLASS
+                            : USER_BUBBLE_CLASS
                         }
                       >
                         {message.parts.map((part, i) => {
@@ -409,8 +434,8 @@ function ChatPanelContent() {
               : null}
 
             {awaitingFirstToken && !stalled ? (
-              <Message from="assistant">
-                <MessageContent className="border-l-2 border-primary pl-4 leading-relaxed">
+              <Message className="sm:max-w-[86%]" from="assistant">
+                <MessageContent className={ASSISTANT_BUBBLE_CLASS}>
                   {/* Shimmer animates background-position, which MotionConfig's
                       reducedMotion doesn't cover, so swap in still text. */}
                   {prefersReducedMotion ? (
@@ -448,7 +473,7 @@ function ChatPanelContent() {
         </Conversation>
 
         {/* Safe-area padding keeps the composer clear of a phone's home bar. */}
-        <div className="border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="px-3 pt-0.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-2 sm:pb-[max(1.125rem,env(safe-area-inset-bottom))]">
           <ChatComposer onSend={handleSend} onStop={stop} status={status} />
         </div>
       </section>

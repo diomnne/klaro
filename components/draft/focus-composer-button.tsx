@@ -1,19 +1,13 @@
 'use client';
 
 import { focusComposer } from '@/components/draft/focus-composer';
-import { Button } from '@/components/ui/button';
+import { PillButton } from '@/components/pill-button';
 
-/** The empty panels' one action: sends the artist to the composer to paste a message. */
+/** The "Coming next" panel's one action: sends the artist to the composer to paste a message. */
 export function FocusComposerButton() {
   return (
-    <Button
-      className="h-11 self-start sm:h-8"
-      onClick={focusComposer}
-      size="default"
-      type="button"
-      variant="outline"
-    >
+    <PillButton className="self-start" onClick={focusComposer}>
       Paste a message
-    </Button>
+    </PillButton>
   );
 }

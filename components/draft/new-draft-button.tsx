@@ -28,7 +28,7 @@ export function NewDraftButton({ disabled, onConfirm }: NewDraftButtonProps) {
     <AlertDialog>
       <AlertDialogTrigger asChild>
         <Button
-          className="h-11 sm:h-8"
+          className="h-11 rounded-full px-4 font-bold text-brand hover:bg-card hover:text-brand aria-expanded:bg-card aria-expanded:text-brand"
           disabled={disabled}
           size="default"
           type="button"

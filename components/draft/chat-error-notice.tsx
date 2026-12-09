@@ -153,13 +153,13 @@ export function ChatErrorNotice({
       </div>
 
       {kind === 'stalled' ? (
-        <Button className="h-11 sm:h-8" onClick={onStop} size="default" type="button">
+        <Button className="h-11 rounded-full px-4" onClick={onStop} size="default" type="button">
           Stop
         </Button>
       ) : copy.retryLabel ? (
         <Button
           aria-busy={retrying}
-          className="h-11 sm:h-8"
+          className="h-11 rounded-full px-4"
           disabled={retrying || coolingDown}
           onClick={onRetry}
           size="default"

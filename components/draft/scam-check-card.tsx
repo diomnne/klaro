@@ -167,7 +167,7 @@ function announcementFor(state: ViewState): string {
 
 function EvidenceQuote({ children }: { children: ReactNode }) {
   return (
-    <blockquote className="border-l-2 border-border pl-3 text-sm italic text-card-foreground">
+    <blockquote className="border-l-[3px] border-secondary pl-3 text-sm italic text-muted-foreground">
       &ldquo;{children}&rdquo;
     </blockquote>
   );
@@ -267,8 +267,10 @@ function LevelMeter({ level }: { level: ScamCheckLevel }) {
         <span
           className={cn(
             'h-2 w-6 rounded-full border',
+            // Blue, not the lime CTA color, which is too faint on white to
+            // show a filled segment from an empty one.
             step <= LEVEL_STEPS[level]
-              ? 'border-primary bg-primary'
+              ? 'border-brand-blue bg-brand-blue'
               : 'border-border bg-muted',
           )}
           key={step}
@@ -306,7 +308,7 @@ function MinorSignals({ signals }: { signals: ScamCheckSignal[] }) {
       <Button
         aria-controls={listId}
         aria-expanded={open}
-        className="-ml-2.5 h-11 self-start text-card-foreground sm:h-8"
+        className="-ml-2.5 h-11 self-start rounded-full text-card-foreground"
         onClick={() => setOpen((current) => !current)}
         size="default"
         variant="ghost"
@@ -336,7 +338,7 @@ function ResultView({ result }: { result: ScamCheckResult }) {
           Scam-signal check
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <h3 className="font-serif text-lg font-semibold text-card-foreground">
+          <h3 className="font-display text-lg font-semibold text-card-foreground">
             {resultHeading(result)}
           </h3>
           {hasSignals ? <LevelMeter level={result.level} /> : null}
@@ -360,7 +362,7 @@ function ResultView({ result }: { result: ScamCheckResult }) {
         <ul className="flex flex-col gap-1.5">
           {result.safeSteps.map((step) => (
             <li className="flex gap-2 text-sm text-card-foreground" key={step}>
-              <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+              <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
               {step}
             </li>
           ))}
@@ -412,7 +414,7 @@ function ErrorView({
           assistant message, which on an older card would be a different one. */}
       {onRetry ? (
         <Button
-          className="h-11 self-start sm:h-8"
+          className="h-11 self-start rounded-full px-4"
           disabled={retryDisabled}
           onClick={onRetry}
           size="default"

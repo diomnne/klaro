@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-/** One grey bar. Static under reduced motion. */
+/** One placeholder bar. Static under reduced motion. */
 function Bar({ className }: { className: string }) {
   return (
     <div
@@ -19,23 +19,23 @@ function Bar({ className }: { className: string }) {
  */
 export function ChatSkeleton() {
   return (
-    <div aria-busy="true" className="flex flex-col gap-6" role="status">
+    <div aria-busy="true" className="flex flex-col gap-5" role="status">
       <span className="sr-only">Loading your saved draft…</span>
 
-      <div className="ml-auto flex w-[75%] flex-col gap-2 rounded-bubble bg-muted/50 p-4">
-        <Bar className="w-full" />
-        <Bar className="w-5/6" />
-        <Bar className="w-2/3" />
+      <div className="ml-auto flex w-[75%] flex-col gap-2 rounded-bubble rounded-br-md bg-secondary/30 p-4">
+        <Bar className="w-full bg-secondary/50" />
+        <Bar className="w-5/6 bg-secondary/50" />
+        <Bar className="w-2/3 bg-secondary/50" />
       </div>
 
-      <div className="flex w-[90%] flex-col gap-3 border-l-2 border-border pl-4">
-        <div className="flex flex-col gap-2 rounded-sheet border border-border p-4">
+      <div className="flex w-[90%] flex-col gap-3 rounded-bubble rounded-tl-md bg-background p-5">
+        <div className="flex flex-col gap-2 rounded-sheet border border-border bg-card p-4">
           <Bar className="w-1/2" />
           <Bar className="w-full" />
           <Bar className="w-5/6" />
         </div>
-        <Bar className="w-full" />
-        <Bar className="w-3/4" />
+        <Bar className="w-full bg-border" />
+        <Bar className="w-3/4 bg-border" />
       </div>
     </div>
   );
