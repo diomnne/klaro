@@ -7,6 +7,18 @@ All notable changes to this project are documented in this file, as release note
 ### What's new
 
 - **Release-notes changelog.** Each version now opens with a one-line summary and covers what's new, bugs fixed, how to review it, what was verified, known limits and what's not included.
+- **New look.** Klaro has a new palette (cream, ink, violet, lavender and lime) and new type: Unbounded for headings and DM Sans for everything else. Every page picks up the new colors.
+- **Redesigned header.** The header has the lowercase "klaro" wordmark, a lavender navigation bar with a new Features link, and a separate lime Draft button for the main action. It stays at the top of the screen as you scroll.
+- **Redesigned home page.** The home page now walks through what Klaro does: a hero with an example DM and the agreement it becomes, the five steps (paste, scam check, gap check, verify, hand off), a "Why Klaro" section on what it does and doesn't do with a link to the About page, and a closing call to action. Steps that aren't built yet are marked "Coming next" and show no made-up data, and the paste and scam-check examples use the placeholders and safety advice Klaro really gives.
+- **Redesigned draft page.** The chat sits in a rounded panel beside a single "Coming next" panel for the agreement card and evidence checklist. Your messages appear in lavender bubbles and Klaro's replies in cream ones, and the send button sits inside the message box. The help line under the box now also says that numbers, emails, codes and links are hidden before sending, and links to what happens to your chat. Chatting, stopping a reply, retrying, the scam-signal check and starting a new draft all work as before.
+- **Redesigned About page.** The About page now holds the details: what Klaro does and doesn't do, including that it doesn't process payments, collect e-signatures or give legal advice, and what happens to your chat when you paste it. The home page keeps the short version and links here.
+- **Redesigned error pages.** The "page not found" page and the pages shown when something breaks use the new look: a rounded panel with the same message and the same ways out, in pill-shaped buttons at least 44 pixels tall. Long button labels now wrap on narrow phones instead of running off the edge.
+
+### Bugs fixed
+
+- A peso sign (₱) in body text fell back to a system font, because only the basic Latin character set was loaded.
+- The message box looked disabled, at half opacity, whenever it was empty, which also left its placeholder and help text below the minimum contrast.
+- Your own messages in the chat were meant to have rounded speech-bubble corners but showed the smaller default corners.
 
 ## [0.4.0] - 2026-11-11
 
