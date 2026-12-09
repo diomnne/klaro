@@ -169,7 +169,7 @@ const SAFE_STEPS: Array<{ step: string; when: SignalId[] }> = [
 ];
 
 /** Shown whenever their signal is found, whatever the level: these are the moves that lose money. */
-const NEVER_DO: Array<{ item: string; when: SignalId }> = [
+export const NEVER_DO: Array<{ item: string; when: SignalId }> = [
   {
     item: 'Never refund an overpayment, even if the extra money seems to have arrived.',
     when: 'overpayment_or_refund',
