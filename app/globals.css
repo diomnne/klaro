@@ -9,41 +9,66 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f6f2ea;
-  --foreground: #292e11;
-  --card: #fafbf9;
-  --card-foreground: #22263b;
-  --muted: #d9e6dc;
-  --muted-foreground: #656b48;
-  --border: #cfdbd0;
-  --input: #c3d4cc;
-  --primary: #f06d3d;
-  --primary-foreground: #fffbf5;
+  /* Cream ground, ink text. */
+  --background: #fffeec;
+  --foreground: #2b2150;
+  --card: #ffffff;
+  --card-foreground: #2b2150;
+  --muted: #efedd6;
+  --muted-foreground: #5a4f80;
+  /* Decorative dividers only: at 1.4:1 it can't be the one thing that shows
+     where a control is. */
+  --border: #dcdac0;
+  /* Edges that do identify a control (the message box), so it clears 3:1 on
+     both white and cream. The design's own #dcdac0 doesn't. */
+  --input: #8f8a70;
+  /* Lime: the main call to action. Ink on lime is 9.3:1. */
+  --primary: #cbd83b;
+  --primary-foreground: #2b2150;
   --destructive: #b3261e;
   --destructive-foreground: #fffbf5;
-  --ring: #f06d3d;
+  /* Violet focus ring: 5.8:1 on cream. On lavender it drops to 2.1:1, so
+     lavender surfaces switch it to ink with .on-secondary. */
+  --ring: #6b4fc4;
 
   /* Klaro-specific: marks a term the client never stated. */
-  --gap: #d8dffe;
-  --gap-foreground: #22263b;
+  --gap: #e9e0fc;
+  --gap-foreground: #2b2150;
+
+  /* Klaro-specific accents. Violet carries the wordmark and display headings;
+     blue and soft lime are for stickers and chips. */
+  --brand: #6b4fc4;
+  --brand-blue: #4b63b6;
+  --brand-blue-foreground: #fffeec;
+  --lime-soft: #eef3b0;
 
   /* Required by shadcn/AI Elements primitives, derived from the palette above
      so vendored components inherit Klaro's look instead of shadcn's greyscale.
      Unmapped tokens render transparent rather than erroring, so these are not
      optional even though nothing in app/ references them directly. */
-  --secondary: #e4ece3;
-  --secondary-foreground: #292e11;
-  --accent: #d9e6dc;
-  --accent-foreground: #292e11;
-  --popover: #fafbf9;
-  --popover-foreground: #22263b;
+  --secondary: #a88aed;
+  --secondary-foreground: #2b2150;
+  --accent: #ede6fd;
+  --accent-foreground: #2b2150;
+  --popover: #ffffff;
+  --popover-foreground: #2b2150;
 
   --radius: 0.5rem;
-  --radius-sheet: 3px;
-  --radius-bubble: 0.75rem;
+  --radius-sheet: 1.25rem;
+  --radius-bubble: 1.375rem;
+  --radius-panel: 1.75rem;
+  --radius-poster: 2.5rem;
 
   --shadow-sheet:
-    0 1px 0 rgb(34 38 59 / 0.08), 0 18px 28px -20px rgb(34 38 59 / 0.45);
+    0 1px 0 rgb(43 33 80 / 0.08), 0 18px 28px -20px rgb(43 33 80 / 0.45);
+
+  /* Hard offset shadows, like a cut-out sticker. Each one carries its own
+     color: merging a shadow token with a shadow-color class drops one of
+     them, so the pair can't be split. */
+  --shadow-sticker: 4px 4px 0 var(--foreground);
+  --shadow-stack: 6px 6px 0 var(--foreground);
+  --shadow-stack-blue: 6px 6px 0 var(--brand-blue);
+  --shadow-pop: 8px 8px 0 var(--secondary);
 }
 
 .dark {
@@ -98,13 +123,23 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-foreground: var(--brand-blue-foreground);
+  --color-lime-soft: var(--lime-soft);
 
   --font-sans:
-    var(--font-rethink), "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+    var(--font-dm-sans), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-display:
+    var(--font-unbounded), var(--font-dm-sans), system-ui, sans-serif;
+
+  /* The page width the header, landing sections and footer share. */
+  --container-site: 77.5rem;
 
   --radius-sheet: var(--radius-sheet);
   --radius-bubble: var(--radius-bubble);
+  --radius-panel: var(--radius-panel);
+  --radius-poster: var(--radius-poster);
 
   /* shadcn primitives use rounded-sm/md/lg/xl; without these they fall back to
      Tailwind's defaults and drift from --radius. */
@@ -114,6 +149,10 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --shadow-sheet: var(--shadow-sheet);
+  --shadow-sticker: var(--shadow-sticker);
+  --shadow-stack: var(--shadow-stack);
+  --shadow-stack-blue: var(--shadow-stack-blue);
+  --shadow-pop: var(--shadow-pop);
 }
 
 @layer base {
@@ -129,15 +168,31 @@
   }
 }
 
-/* Fluid headline scale for the hero and page titles. */
+/* Violet focus rings disappear against lavender (2.1:1), so anything on a
+   lavender surface switches to ink (5.2:1). */
+.on-secondary {
+  --ring: var(--foreground);
+}
+
+/* Fluid headline scale for the hero, section headings and page titles. */
 .text-headline {
-  font-size: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+  font-size: clamp(2.5rem, 7vw, 5.75rem);
+  line-height: 1.05;
+}
+
+.text-section {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.text-cta {
+  font-size: clamp(1.75rem, 4vw, 3rem);
   line-height: 1.1;
 }
 
 .text-title {
-  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
-  line-height: 1.2;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
 }
 
 /* Hero agreement card entrance. CSS-only so it costs no JS and cannot delay LCP. */
