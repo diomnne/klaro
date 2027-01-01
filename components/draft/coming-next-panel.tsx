@@ -20,11 +20,11 @@ const ITEMS = [
 export function ComingNextPanel() {
   return (
     <aside
-      aria-label="Coming next"
+      aria-label="Coming soon"
       className="flex min-w-0 flex-col gap-5.5 rounded-panel border-[1.5px] border-dashed border-input/50 bg-card p-6 sm:p-7"
     >
       <span className="self-start rounded-full bg-muted px-3 py-1 text-[0.8125rem] font-bold text-muted-foreground">
-        Coming next
+        Coming soon
       </span>
       {ITEMS.map(({ title, description }) => (
         <div key={title}>

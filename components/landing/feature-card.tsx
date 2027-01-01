@@ -52,13 +52,9 @@ export function FeatureCard({
         >
           {step}
         </span>
-        {status === 'live' ? (
-          <span className="rounded-full border-2 border-foreground px-3 py-1.5 text-[0.8125rem] font-bold">
-            Live
-          </span>
-        ) : (
+        {status === 'coming-next' && (
           <span className="rounded-full bg-foreground px-3 py-1.5 text-[0.8125rem] font-bold text-background">
-            Coming next
+            Coming soon
           </span>
         )}
       </div>
@@ -99,7 +95,7 @@ type FeaturePlaceholderProps = {
 /**
  * Where a built feature would show an example: an empty dashed outline, with
  * no made-up data in it. Decorative, so it's hidden from assistive tech; the
- * "Coming next" badge says it in words.
+ * "Coming soon" badge says it in words.
  */
 export function FeaturePlaceholder({ className }: FeaturePlaceholderProps) {
   return (
