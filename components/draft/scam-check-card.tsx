@@ -187,11 +187,11 @@ function ReadingView({
         {/* Shimmer animates background-position, which MotionConfig's
             reducedMotion doesn't cover, so swap in still text. */}
         {prefersReducedMotion ? (
-          <h3 className="text-sm font-medium text-muted-foreground">
+          <h2 className="text-sm font-medium text-muted-foreground">
             Reading the message…
-          </h3>
+          </h2>
         ) : (
-          <Shimmer as="h3" className="text-sm font-medium">
+          <Shimmer as="h2" className="text-sm font-medium">
             Reading the message…
           </Shimmer>
         )}
@@ -228,11 +228,11 @@ function CheckingView({
 
   return (
     <div className="flex flex-col gap-3 rounded-sheet border border-border bg-card p-4 shadow-sheet">
-      <h3 className="text-sm font-semibold text-card-foreground">
+      <h2 className="text-sm font-semibold text-card-foreground">
         {groups.length === 0
           ? 'Nothing stood out on a first read'
           : `${groups.length} possible ${groups.length === 1 ? 'signal' : 'signals'}`}
-      </h3>
+      </h2>
 
       {groups.length > 0 ? (
         <ul className="flex flex-col gap-3">
@@ -338,9 +338,9 @@ function ResultView({ result }: { result: ScamCheckResult }) {
           Scam-signal check
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <h3 className="font-display text-lg font-semibold text-card-foreground">
+          <h2 className="font-display text-lg font-semibold text-card-foreground">
             {resultHeading(result)}
-          </h3>
+          </h2>
           {hasSignals ? <LevelMeter level={result.level} /> : null}
         </div>
         <p className="text-sm text-muted-foreground">
@@ -358,7 +358,7 @@ function ResultView({ result }: { result: ScamCheckResult }) {
       ) : null}
 
       <div className="flex flex-col gap-2">
-        <h4 className="text-sm font-semibold text-card-foreground">Safe steps</h4>
+        <h3 className="text-sm font-semibold text-card-foreground">Safe steps</h3>
         <ul className="flex flex-col gap-1.5">
           {result.safeSteps.map((step) => (
             <li className="flex gap-2 text-sm text-card-foreground" key={step}>
@@ -371,10 +371,10 @@ function ResultView({ result }: { result: ScamCheckResult }) {
 
       {result.neverDo.length > 0 ? (
         <div className="flex flex-col gap-2 rounded-sheet border border-destructive/40 bg-destructive/5 p-3">
-          <h4 className="flex items-center gap-1.5 text-sm font-semibold text-destructive">
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold text-destructive">
             <Ban aria-hidden="true" className="size-4 shrink-0" />
             Never do
-          </h4>
+          </h3>
           <ul className="flex flex-col gap-1.5">
             {result.neverDo.map((item) => (
               <li className="text-sm font-medium text-foreground" key={item}>
@@ -397,10 +397,10 @@ function ErrorView({
 }) {
   return (
     <div className="flex flex-col gap-3 rounded-sheet border border-destructive/40 bg-destructive/5 p-4">
-      <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <TriangleAlert aria-hidden="true" className="size-4 shrink-0 text-destructive" />
         Couldn&rsquo;t finish the check
-      </h3>
+      </h2>
       <p className="text-sm text-muted-foreground">
         You can still check the message yourself. Take a closer look if the
         client:

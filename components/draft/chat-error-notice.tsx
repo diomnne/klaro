@@ -136,7 +136,7 @@ export function ChatErrorNotice({
       data-notice={kind}
     >
       <div className="flex flex-col gap-1" role="alert">
-        <h3
+        <h2
           className={cn(
             'flex items-center gap-2 text-sm font-semibold text-foreground',
           )}
@@ -145,7 +145,7 @@ export function ChatErrorNotice({
             {copy.icon}
           </span>
           {title}
-        </h3>
+        </h2>
         <p className="text-sm text-muted-foreground">
           {body}
           {alsoOffline ? ' You also appear to be offline.' : ''}

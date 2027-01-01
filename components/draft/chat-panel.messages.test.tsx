@@ -143,7 +143,7 @@ describe('the scam check part', () => {
       const card = await screen.findByRole('region', { name: 'Scam-signal check' });
 
       expect(
-        await within(card).findByRole('heading', { name: heading, level: 3 }),
+        await within(card).findByRole('heading', { name: heading, level: 2 }),
       ).toBeTruthy();
       expect(within(card).getByRole('status').textContent).toBe(announcement);
 
