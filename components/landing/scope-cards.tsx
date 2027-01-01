@@ -28,8 +28,13 @@ export function ScopeCards({ headingLevel = 'h3', moreDoesNot = [], className }:
   const Heading = headingLevel;
 
   return (
-    <div className={cn('flex min-w-0 flex-col gap-8', className)}>
-      <div className="relative rounded-panel bg-primary p-6 text-primary-foreground shadow-stack sm:p-8">
+    // The "doesn't" card is staggered by moving it, not by a margin, so both
+    // cards stay the same width. The wrapper's right padding is the room it
+    // moves into: it ends where "does" would have, and nothing overflows.
+    <div className={cn('flex min-w-0 flex-col gap-8 sm:pr-6', className)}>
+      {/* Lime fill with an ink border that matches its ink offset shadow, so
+          the edge holds up against cream (the fill alone is 1.54:1). */}
+      <div className="relative rounded-panel border-2 border-foreground bg-primary p-6 text-foreground shadow-stack sm:p-8">
         <TapeStrip className="-top-3.5 left-9 w-25 bg-secondary -rotate-6" />
         <Heading className="mb-4 font-display text-[1.375rem] font-extrabold">Klaro does</Heading>
         <ul className="list-disc pl-5 text-[1.0625rem] leading-[1.8]">
@@ -38,7 +43,9 @@ export function ScopeCards({ headingLevel = 'h3', moreDoesNot = [], className }:
           ))}
         </ul>
       </div>
-      <div className="relative rounded-panel bg-secondary p-6 text-secondary-foreground shadow-stack-blue sm:ml-6 sm:p-8">
+      {/* White like the hero's agreement card, outlined in the same violet as
+          the "How it works" button; the blue offset shadow stays. */}
+      <div className="relative rounded-panel border-2 border-brand bg-card p-6 text-card-foreground shadow-stack-blue sm:translate-x-6 sm:p-8">
         <TapeStrip className="-top-3.5 right-10 w-25 bg-primary rotate-5" />
         <Heading className="mb-4 font-display text-[1.375rem] font-extrabold">
           Klaro doesn&rsquo;t
