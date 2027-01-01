@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { UIMessage } from "ai";
 import { ArrowDownIcon, DownloadIcon } from "lucide-react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { useCallback } from "react";
 import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
 
@@ -20,19 +20,53 @@ export const Conversation = ({ className, ...props }: ConversationProps) => (
   />
 );
 
-export type ConversationContentProps = ComponentProps<
-  typeof StickToBottom.Content
->;
+export type ConversationContentProps = Omit<
+  ComponentProps<typeof StickToBottom.Content>,
+  "children"
+> & {
+  children?: ReactNode;
+  /** Accessible name for the scrollable transcript. */
+  scrollLabel?: string;
+};
 
+// Klaro renders StickToBottom.Content's two elements itself, with the same
+// refs and inline styles, because the library's scroll element only takes a
+// className. Keyboard users need to reach it: once the transcript overflows
+// there may be nothing focusable inside to scroll it with (axe:
+// scrollable-region-focusable, WCAG 2.1.1). The panel around it clips
+// overflow, so the focus outline is drawn inside the edge.
 export const ConversationContent = ({
   className,
+  scrollClassName,
+  scrollLabel = "Conversation",
+  children,
   ...props
-}: ConversationContentProps) => (
-  <StickToBottom.Content
-    className={cn("flex flex-col gap-8 p-4", className)}
-    {...props}
-  />
-);
+}: ConversationContentProps) => {
+  const { scrollRef, contentRef } = useStickToBottomContext();
+
+  return (
+    <div
+      aria-label={scrollLabel}
+      className={cn("focus-visible:-outline-offset-3", scrollClassName)}
+      ref={scrollRef}
+      role="region"
+      style={{
+        height: "100%",
+        width: "100%",
+        scrollbarGutter: "stable both-edges",
+      }}
+      tabIndex={0}
+    >
+      <div
+        className={cn("flex flex-col gap-8 p-4", className)}
+        ref={contentRef}
+        {...props}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 export type ConversationEmptyStateProps = ComponentProps<"div"> & {
   title?: string;
