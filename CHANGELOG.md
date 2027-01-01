@@ -8,10 +8,12 @@ All notable changes to this project are documented in this file, as release note
 
 - **Release-notes changelog.** Each version now opens with a one-line summary and covers what's new, bugs fixed, how to review it, what was verified, known limits and what's not included.
 - **New look.** Klaro has a new palette (cream, ink, violet, lavender and lime) and new type: Unbounded for headings and DM Sans for everything else. Every page picks up the new colors.
-- **Redesigned header.** The header has the lowercase "klaro" wordmark, a lavender navigation bar with a new Features link, and a separate lime Draft button for the main action. It stays at the top of the screen as you scroll.
-- **Redesigned home page.** The home page now walks through what Klaro does: a hero with an example DM and the agreement it becomes, the five steps (paste, scam check, gap check, verify, hand off), a "Why Klaro" section on what it does and doesn't do with a link to the About page, and a closing call to action. Steps that aren't built yet are marked "Coming next" and show no made-up data, and the paste and scam-check examples use the placeholders and safety advice Klaro really gives.
-- **Redesigned draft page.** The chat sits in a rounded panel beside a single "Coming next" panel for the agreement card and evidence checklist. Your messages appear in lavender bubbles and Klaro's replies in cream ones, and the send button sits inside the message box. The help line under the box now also says that numbers, emails, codes and links are hidden before sending, and links to what happens to your chat. Chatting, stopping a reply, retrying, the scam-signal check and starting a new draft all work as before.
+- **Redesigned header.** The header has the lowercase "klaro" wordmark, a lavender navigation bar with Home and About, and a separate lime Draft button for the main action. The page you're on is marked, and the draft page uses a simpler row of links with Draft highlighted. It stays at the top of the screen as you scroll, with a faint shadow underneath.
+- **Redesigned home page.** The home page now walks through what Klaro does: a hero with an example DM and the agreement it becomes, the five steps (paste, scam check, gap check, verify, hand off), a "Why Klaro" section on what it does and doesn't do with a link to the About page, and a closing call to action. Steps that aren't built yet are marked "Coming soon" and show no made-up data, and the paste and scam-check examples use the placeholders and safety advice Klaro really gives.
+- **Redesigned draft page.** The chat sits in a rounded panel beside a single "Coming soon" panel for the agreement card and evidence checklist. Your messages appear in lavender bubbles and Klaro's replies in cream ones, and the send button sits inside the message box. The help line under the box now also says that numbers, emails, codes and links are hidden before sending, and links to what happens to your chat. Chatting, stopping a reply, retrying, the scam-signal check and starting a new draft all work as before.
 - **Redesigned About page.** The About page now holds the details: what Klaro does and doesn't do, including that it doesn't process payments, collect e-signatures or give legal advice, and what happens to your chat when you paste it. The home page keeps the short version and links here.
+- **Calmer buttons, clearer navigation.** Header links show a soft lavender chip, instead of an underline, when you point at them or move to them with the keyboard. The "Draft an agreement" and "How it works" buttons sit flat until you point at or focus them, then lift onto a hard shadow with a matching dark outline, and the thin line around the lime button is gone.
+- **Outlined "Why Klaro" cards.** On the home and About pages, the "Klaro does" card is now lime with a dark outline that matches its shadow, and the "Klaro doesn't" card is white with a violet outline, like the example agreement in the hero. Both cards are now the same width, with the second one still set slightly to the right.
 - **Redesigned error pages.** The "page not found" page and the pages shown when something breaks use the new look: a rounded panel with the same message and the same ways out, in pill-shaped buttons at least 44 pixels tall. Long button labels now wrap on narrow phones instead of running off the edge.
 
 ### Bugs fixed
@@ -19,6 +21,12 @@ All notable changes to this project are documented in this file, as release note
 - A peso sign (₱) in body text fell back to a system font, because only the basic Latin character set was loaded.
 - The message box looked disabled, at half opacity, whenever it was empty, which also left its placeholder and help text below the minimum contrast.
 - Your own messages in the chat were meant to have rounded speech-bubble corners but showed the smaller default corners.
+- Once a chat grew longer than its panel, keyboard users couldn't reach it to scroll back through it. The conversation can now be focused with Tab and scrolled with the arrow, Page Up/Down, Home and End keys.
+- On the draft page, the scam-check card and the chat's error notices used headings a level too deep, which skipped a level for people moving through the page by headings.
+
+### Known limits
+
+- In the header's lavender navigation bar, the cream chip that marks the current page has an edge contrast of 2.74:1 against the bar, below the 3:1 that WCAG 1.4.11 asks of a state indicator. The current page is also shown by a bold label and announced to screen readers as the current page.
 
 ## [0.4.0] - 2026-11-11
 
