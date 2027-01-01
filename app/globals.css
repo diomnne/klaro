@@ -62,6 +62,11 @@
   --shadow-sheet:
     0 1px 0 rgb(43 33 80 / 0.08), 0 18px 28px -20px rgb(43 33 80 / 0.45);
 
+  /* Under the sticky header: a faint hairline and a short, soft falloff, just
+     enough to separate it from content scrolling beneath. */
+  --shadow-header:
+    0 1px 0 rgb(43 33 80 / 0.06), 0 6px 12px -8px rgb(43 33 80 / 0.14);
+
   /* Hard offset shadows, like a cut-out sticker. Each one carries its own
      color: merging a shadow token with a shadow-color class drops one of
      them, so the pair can't be split. */
@@ -99,6 +104,8 @@
   /* Softer against a dark ground: pure black reads as depth, not grime. */
   --shadow-sheet:
     0 1px 0 rgb(0 0 0 / 0.24), 0 18px 28px -20px rgb(0 0 0 / 0.72);
+  --shadow-header:
+    0 1px 0 rgb(0 0 0 / 0.24), 0 6px 12px -8px rgb(0 0 0 / 0.4);
 }
 
 @theme inline {
@@ -149,6 +156,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --shadow-sheet: var(--shadow-sheet);
+  --shadow-header: var(--shadow-header);
   --shadow-sticker: var(--shadow-sticker);
   --shadow-stack: var(--shadow-stack);
   --shadow-stack-blue: var(--shadow-stack-blue);
